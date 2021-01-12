@@ -21,4 +21,18 @@ By adding --watch=false it eliminates the UI interaction requirments that obstru
 Inside of forge-frontend/Forge
     ng test --watch=false --browsers=ChromeHeadless
 #### Failure Reason(s)
-Failed on Jenknis side. 
+Failed on Jenknis. No Chrome on AWS
+
+### #2 Install Chrome / Firefox to AWS
+#### Overview
+If there is no browser on the AWS, then install one
+#### Failure Reason(s)
+Because AWS is a custom Linex implementation, this becomes a far more complex task to pull off. In investigating what needs to be done exactly the lead for solution #3 came up.
+
+### #3 Install Puppeteer and run Chromium through it.
+#### Overview
+"Puppeteer is a Node library ... (that) can also be configured to use full (non-headless) Chrome or Chromium."
+-https://developers.google.com/web/tools/puppeteer/
+Because Puppeteer comes with Chromium, it made sense to try installing them as a set and then calling Chromium through Puppeteer
+#### Failure Reason(s)
+Puppeteer could not run properly due to missing dependencies on the AWS side. Like problem #1 there were issues with missing files/dependencies.
